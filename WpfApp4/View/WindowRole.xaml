@@ -6,9 +6,15 @@
         xmlns:local="clr-namespace:WpfApp4.View"
         mc:Ignorable="d"
         Title="Должности" Height="300" Width="300">
-    <StackPanel Background="#FFD8D8D8">
-        <Label Margin="5" HorizontalAlignment="Center">Список должностей сотрудников</Label>
-        <ListView x:Name="lvRole" Background="#FFD3CDCD">
+    <StackPanel Background="#FFD8D8D8" Margin="10">
+        <StackPanel Orientation="Horizontal" >
+            <Button  x:Name="btnAdd" Margin="10,10,5,10" Content="Добавить" Command="{Binding AddRole}" Height="29"/>
+            <Button  x:Name="btnEdit" Margin="10,10,5,10" Content="Редактировать" Command="{Binding EditRole}" Height="29"/>
+            <Button  x:Name="btnDelete" Margin="10,10,5,10" Content="Удалить" Command="{Binding DeleteRole}" Height="31"/>
+        </StackPanel>
+
+        <Label Margin="5" Content="Список должностей сотрудников" HorizontalAlignment="Center"/>
+        <ListView x:Name="lvRole" ItemsSource="{Binding ListRole}"  SelectedItem="{Binding SelectedRole, Mode=TwoWay}"  Background="#FFD3CDCD">
             <ListView.View>
                 <GridView>
                     <GridView.Columns>

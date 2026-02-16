@@ -23,38 +23,47 @@ namespace WpfApp4.View
     /// </summary>
     public partial class WindowEmployee : Window
     {
-        public WindowEmployee()
+        private PersonViewModel vmPerson;
+
+
+        public WindowEmployee(PersonViewModel viewModel)
         {
             InitializeComponent();
-            PersonViewModel vmPerson = new PersonViewModel();
+            vmPerson = viewModel;
+            DataContext = vmPerson;
+
             RoleViewModel vmRole = new RoleViewModel();
+            lvEmployee.ItemsSource = vmPerson.ListPersonDpo;
 
-            List<Role> roles = new List<Role>();
-            foreach (Role r in vmRole.ListRole)
-            {
-                roles.Add(r);
-            }
 
-            ObservableCollection<PersonDPO> persons = new ObservableCollection<PersonDPO>();
+            List<Role> roles = vmRole.ListRole.ToList();
 
-            FindRole finder;
 
+            UpdateListPersonDpo(roles);
+        }
+
+        private void UpdateListPersonDpo(List<Role> roles)
+        {
+            vmPerson.ListPersonDpo.Clear();
             foreach (var p in vmPerson.ListPerson)
             {
-                finder = new FindRole(p.RoleId);
-                Role rol = roles.Find(new Predicate<Role>(finder.RolePredicate));
-
-                persons.Add(new PersonDPO
+                var rol = roles.Find(r => r.Id == p.RoleId);
+                if (rol != null)
                 {
-                    Id = p.Id,
-                    Role = rol.NameRole,
-                    FirstName = p.FirstName,
-                    LastName = p.LastName,
-                    Birthday = p.Birthday
-                });
+                    vmPerson.ListPersonDpo.Add(new PersonDPO
+                    {
+                        Id = p.Id,
+                        RoleName = rol.NameRole,
+                        FirstName = p.FirstName,
+                        LastName = p.LastName,
+                        Birthday = p.Birthday
+                    });
+                }
             }
+        }
 
-            lvEmployee.ItemsSource = persons;
+        private void lvEmployee_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
 
         }
     }

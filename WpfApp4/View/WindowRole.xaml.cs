@@ -20,11 +20,36 @@ namespace WpfApp4.View
     /// </summary>
     public partial class WindowRole : Window
     {
-        public WindowRole()
+        private RoleViewModel vmRole;
+
+
+        public WindowRole(RoleViewModel viewModel)
         {
+
             InitializeComponent();
-            RoleViewModel vmRole = new RoleViewModel();
+            vmRole = viewModel;
+            DataContext = vmRole;
+
+
             lvRole.ItemsSource = vmRole.ListRole;
+        }
+
+        private void btnAdd_Click(object sender, RoutedEventArgs e)
+        {
+
+            vmRole.AddRole.Execute(null);
+        }
+
+        private void btnEdit_Click(object sender, RoutedEventArgs e)
+        {
+
+            vmRole.EditRole.Execute(null);
+        }
+
+        private void btnDelete_Click(object sender, RoutedEventArgs e)
+        {
+
+            vmRole.DeleteRole.Execute(null);
         }
     }
 }
